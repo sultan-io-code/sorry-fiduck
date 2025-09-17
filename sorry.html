@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorry Fiduck 🎀😭🤍</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+    p {
+      font-size: 1.4rem;
+      max-width: 700px;
+      line-height: 1.6;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+      margin-bottom: 2rem;
+    }
+    .btn-box {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    button {
+      background: #fff;
+      color: #ff6f61;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #ff6f61;
+      color: #fff;
+    }
+
+    /* Falling Ribbons 🎀 */
+    .ribbons {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ribbon {
+      position: absolute;
+      font-size: 2rem;
+      animation: fallDown 5s linear infinite;
+    }
+    @keyframes fallDown {
+      from {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Jumpscare overlay */
+    #jumpscare {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      display: none;
+    }
+    #jumpscare img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* fills the screen */
+    }
+  </style>
+</head>
+<body>
+  <h1>I'm Sorry Fiduck 💔</h1>
+  <p>
+    Fiduck, I know I made a mistake and I hurt you. 😔  
+    Please forgive me, because your friendship means the world to me.  
+    I can’t imagine things without you — you are truly special 🎀🤍.
+    English khatam 🥺  AWWWWWW pookiee sorry na😌
+  </p>
+
+  <!-- Mystery Buttons -->
+  <div class="btn-box">
+    <button onclick="window.location.href='pookie.html'">Ye baad me kholna🌷🌼</button>
+    <button onclick="mystery2()">pehle ye kholo😌</button>
+  </div>
+
+  <!-- Falling Ribbons -->
+  <div class="ribbons" id="ribbons"></div>
+
+  <!-- Hidden jumpscare -->
+  <div id="jumpscare">
+    <img src="scary.jpg" alt="Scary Face">
+  </div>
+
+  <!-- Scary sound -->
+  <audio id="scarySound" src="https://www.myinstants.com/media/sounds/scream_1.mp3"></audio>
+
+  <!-- 🎶 Background Music (looping) -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+    
+  </audio>
+
+  <script>
+    // 🎀 Falling Ribbons
+    function createRibbon() {
+      const ribbon = document.createElement("div");
+      ribbon.classList.add("ribbon");
+      ribbon.innerHTML = "🎀";
+      ribbon.style.left = Math.random() * 100 + "vw";
+      ribbon.style.fontSize = (1.5 + Math.random() * 1.5) + "rem";
+      ribbon.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.getElementById("ribbons").appendChild(ribbon);
+
+      setTimeout(() => {
+        ribbon.remove();
+      }, 6000);
+    }
+    setInterval(createRibbon, 500);
+
+    // Mystery 2 (Jumpscare)
+    function mystery2() {
+      // Play sound loud
+      const sound = document.getElementById("scarySound");
+      sound.volume = 1.0;
+      sound.play();
+
+      // Show jumpscare
+      const jumpscare = document.getElementById("jumpscare");
+      jumpscare.style.display = "flex";
+
+      // Hide after 2 seconds
+      setTimeout(() => {
+        jumpscare.style.display = "none";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
+ 
